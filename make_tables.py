@@ -202,7 +202,7 @@ def main():
     blob = b"".join(group_table(tiles).tobytes() for tiles in GROUPS)
     blob += occupancy_table().tobytes()
     text = base64.b64encode(zlib.compress(blob, 9)).decode("ascii")
-    lines = [text[i:i + 100] for i in range(0, len(text), 100)]
+    lines = [text[i:i + 10000] for i in range(0, len(text), 10000)]
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "table.txt")
     with open(path, "w", encoding="ascii", newline="\n") as handle:
